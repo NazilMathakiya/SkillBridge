@@ -22,10 +22,10 @@ const COLORS = {
   white: '#FFFFFF',
   navy: '#172B4D',
   navyLight: '#243B5E',
-  sage: '#789783',
+  sage: '#56745F',
   sageLight: '#E9F0EA',
   text: '#1E293B',
-  muted: '#7B8493',
+  muted: '#5F6B78',
   border: '#E3E7E2',
   danger: '#B42318',
 };
@@ -651,14 +651,14 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 22,
-    paddingTop: 18,
+    paddingTop: 34,
     paddingBottom: 36,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 24,
+    marginBottom: 22,
   },
   eyebrow: {
     color: COLORS.sage,
@@ -669,14 +669,15 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: COLORS.navy,
-    fontSize: 32,
+    fontSize: 34,
     fontWeight: '800',
-    letterSpacing: -1,
+    letterSpacing: -0.8,
   },
   greeting: {
     color: COLORS.muted,
-    fontSize: 13,
-    marginTop: 5,
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 6,
   },
   profileButton: {
     backgroundColor: COLORS.white,
@@ -711,8 +712,8 @@ const styles = StyleSheet.create({
   },
   introCard: {
     backgroundColor: COLORS.navy,
-    borderRadius: 20,
-    padding: 18,
+    borderRadius: 22,
+    padding: 20,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
@@ -741,9 +742,9 @@ const styles = StyleSheet.create({
   },
   introDescription: {
     color: '#D3DCE7',
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: 5,
+    fontSize: 13,
+    lineHeight: 20,
+    marginTop: 6,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -753,14 +754,15 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: COLORS.navy,
-    fontSize: 20,
+    fontSize: 21,
     fontWeight: '800',
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   },
   sectionSubtitle: {
     color: COLORS.muted,
-    fontSize: 12,
-    marginTop: 5,
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 6,
   },
   countBadge: {
     minWidth: 32,
@@ -781,10 +783,10 @@ const styles = StyleSheet.create({
   },
   matchCard: {
     backgroundColor: COLORS.white,
-    borderRadius: 20,
+    borderRadius: 22,
     borderWidth: 1,
     borderColor: COLORS.border,
-    padding: 18,
+    padding: 20,
   },
   userHeader: {
     flexDirection: 'row',
@@ -814,14 +816,14 @@ const styles = StyleSheet.create({
   },
   userEmail: {
     color: COLORS.muted,
-    fontSize: 11,
-    marginTop: 4,
+    fontSize: 12,
+    marginTop: 5,
   },
   userBio: {
     color: COLORS.text,
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 14,
+    fontSize: 14,
+    lineHeight: 21,
+    marginTop: 15,
   },
   exchangeBox: {
     backgroundColor: '#FBFCFA',
@@ -836,9 +838,9 @@ const styles = StyleSheet.create({
   },
   exchangeLabel: {
     color: COLORS.muted,
-    fontSize: 9,
+    fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 0.8,
   },
   skillsRow: {
     flexDirection: 'row',
@@ -852,9 +854,9 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   learnSkillText: {
-    color: COLORS.sage,
+    color: '#496B55',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   teachSkill: {
     backgroundColor: '#EAF0F7',
@@ -865,7 +867,7 @@ const styles = StyleSheet.create({
   teachSkillText: {
     color: COLORS.navyLight,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   exchangeDivider: {
     alignItems: 'center',
@@ -933,10 +935,10 @@ const styles = StyleSheet.create({
   },
   emptyDescription: {
     color: COLORS.muted,
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 22,
     textAlign: 'center',
-    marginTop: 9,
+    marginTop: 10,
   },
   primaryButton: {
     backgroundColor: COLORS.navy,

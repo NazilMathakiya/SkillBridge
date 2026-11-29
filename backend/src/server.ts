@@ -6,6 +6,7 @@ import { createServer } from "http";
 import { Server } from "socket.io";
 
 import connectDB from "./config/db.js";
+
 import authRoutes from "./routes/authRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
@@ -14,6 +15,8 @@ import sessionRoutes from "./routes/sessionRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import pushTokenRoutes from "./routes/pushTokenRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
+
 import { initializeSocket } from "./socket.js";
 
 dotenv.config();
@@ -56,6 +59,9 @@ app.use("/api/chats", chatRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/push-tokens", pushTokenRoutes);
 
+// SkillBridge AI Assistant
+app.use("/api/ai", aiRoutes);
+
 const PORT = Number(process.env.PORT) || 5000;
 
 const startServer = async (): Promise<void> => {
@@ -66,6 +72,7 @@ const startServer = async (): Promise<void> => {
       console.log(`SkillBridge API running on port ${PORT}`);
       console.log("Listening on all network interfaces (0.0.0.0)");
       console.log("Socket.IO chat server is ready");
+      console.log("SkillBridge AI routes are ready");
     });
   } catch (error) {
     console.error("Failed to start SkillBridge backend:", error);

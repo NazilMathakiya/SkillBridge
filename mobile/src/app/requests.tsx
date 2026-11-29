@@ -7,6 +7,7 @@ import {
   Pressable,
   RefreshControl,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -15,7 +16,21 @@ import {
 import { router, useFocusEffect } from "expo-router";
 import * as SecureStore from "expo-secure-store";
 import * as Notifications from "expo-notifications";
+
 import { apiRequest } from "@/lib/api";
+
+const COLORS = {
+  background: "#F7F8F5",
+  white: "#FFFFFF",
+  navy: "#172B4D",
+  navyLight: "#243B5E",
+  sage: "#56745F",
+  sageLight: "#E9F0EA",
+  text: "#263447",
+  muted: "#5F6B78",
+  border: "#E1E7E1",
+  danger: "#B42318",
+};
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -525,7 +540,9 @@ export default function RequestsScreen() {
 
   return (
     <View style={styles.container}>
+      <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
+        <Text style={styles.eyebrow}>YOUR CONNECTIONS</Text>
         <Text style={styles.title}>Exchange Requests</Text>
         <Text style={styles.subtitle}>
           Manage your skill exchange connections
@@ -645,6 +662,8 @@ export default function RequestsScreen() {
                     <View
                       style={[
                         styles.statusBadge,
+                        request.status === "pending" &&
+                          styles.pendingBadge,
                         request.status === "accepted" &&
                           styles.acceptedBadge,
                         request.status === "rejected" &&
@@ -1000,52 +1019,61 @@ export default function RequestsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7FB",
+    backgroundColor: COLORS.background,
   },
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 24,
-    paddingBottom: 18,
+    paddingHorizontal: 22,
+    paddingTop: 34,
+    paddingBottom: 16,
+  },
+  eyebrow: {
+    color: COLORS.sage,
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 1.5,
+    marginBottom: 5,
   },
   title: {
-    fontSize: 26,
-    fontWeight: "700",
-    color: "#111827",
+    fontSize: 28,
+    fontWeight: "800",
+    letterSpacing: -0.5,
+    color: COLORS.navy,
   },
   subtitle: {
     marginTop: 6,
     fontSize: 14,
-    color: "#6B7280",
+    lineHeight: 21,
+    color: COLORS.muted,
   },
   tabs: {
     flexDirection: "row",
     marginHorizontal: 20,
     marginBottom: 12,
-    backgroundColor: "#E8ECF4",
-    borderRadius: 12,
-    padding: 4,
+    backgroundColor: "#E9EDE9",
+    borderRadius: 14,
+    padding: 5,
   },
   tab: {
     flex: 1,
-    paddingVertical: 12,
+    paddingVertical: 13,
     alignItems: "center",
-    borderRadius: 9,
+    borderRadius: 10,
   },
   activeTab: {
     backgroundColor: "#FFFFFF",
   },
   tabText: {
-    color: "#6B7280",
-    fontWeight: "600",
-    fontSize: 14,
+    color: COLORS.muted,
+    fontWeight: "700",
+    fontSize: 13,
   },
   activeTabText: {
-    color: "#2563EB",
+    color: COLORS.navy,
   },
   listContent: {
-    padding: 20,
-    paddingTop: 8,
-    paddingBottom: 40,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 30,
   },
   center: {
     flex: 1,
@@ -1054,114 +1082,119 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: "#6B7280",
+    color: COLORS.muted,
   },
   emptyCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    padding: 24,
+    backgroundColor: COLORS.white,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 26,
     alignItems: "center",
   },
   emptyTitle: {
     fontSize: 19,
-    fontWeight: "700",
-    color: "#111827",
+    fontWeight: "800",
+    color: COLORS.navy,
   },
   emptyText: {
     marginTop: 8,
-    color: "#6B7280",
+    color: COLORS.muted,
     fontSize: 14,
-    lineHeight: 21,
+    lineHeight: 22,
     textAlign: "center",
   },
   exploreButton: {
     marginTop: 20,
-    backgroundColor: "#2563EB",
+    backgroundColor: COLORS.navy,
     paddingHorizontal: 22,
     paddingVertical: 12,
     borderRadius: 10,
   },
   exploreButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: COLORS.white,
+    fontWeight: "800",
   },
   requestCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: COLORS.white,
+    borderRadius: 20,
+    padding: 18,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: COLORS.border,
   },
   cardTop: {
     flexDirection: "row",
     alignItems: "center",
   },
   avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "#DBEAFE",
+    width: 50,
+    height: 50,
+    borderRadius: 17,
+    backgroundColor: COLORS.sageLight,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarText: {
-    color: "#1D4ED8",
-    fontSize: 18,
-    fontWeight: "700",
+    color: COLORS.sage,
+    fontSize: 19,
+    fontWeight: "800",
   },
   personInfo: {
     flex: 1,
     marginLeft: 12,
   },
   personName: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#111827",
+    fontSize: 17,
+    fontWeight: "800",
+    color: COLORS.navy,
   },
   requestLabel: {
     marginTop: 3,
-    fontSize: 12,
-    color: "#6B7280",
+    fontSize: 13,
+    color: COLORS.muted,
   },
   statusBadge: {
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 20,
-    backgroundColor: "#FEF3C7",
+    backgroundColor: "#FFF2D5",
+  },
+  pendingBadge: {
+    backgroundColor: "#FFF2D5",
   },
   acceptedBadge: {
-    backgroundColor: "#DCFCE7",
+    backgroundColor: "#E2F1E5",
   },
   rejectedBadge: {
-    backgroundColor: "#FEE2E2",
+    backgroundColor: "#FBE8E6",
   },
   statusText: {
     fontSize: 11,
     fontWeight: "700",
     textTransform: "capitalize",
-    color: "#374151",
+    color: COLORS.text,
   },
   skillsBox: {
     marginTop: 16,
     padding: 12,
     borderRadius: 10,
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#F5F7F4",
   },
   skillLabel: {
-    fontSize: 12,
-    color: "#6B7280",
+    fontSize: 13,
+    color: COLORS.muted,
     marginBottom: 8,
     fontWeight: "600",
   },
   skillText: {
     fontSize: 14,
-    color: "#374151",
+    color: COLORS.text,
     marginTop: 4,
   },
   skillBold: {
     fontWeight: "700",
-    color: "#111827",
+    color: COLORS.navy,
   },
   actions: {
     flexDirection: "row",
@@ -1176,88 +1209,88 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   rejectButton: {
-    backgroundColor: "#FEE2E2",
+    backgroundColor: "#FBE8E6",
   },
   rejectText: {
-    color: "#B91C1C",
+    color: COLORS.danger,
     fontWeight: "700",
   },
   acceptButton: {
-    backgroundColor: "#2563EB",
+    backgroundColor: COLORS.navy,
   },
   acceptText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: COLORS.white,
+    fontWeight: "800",
   },
   scheduleButton: {
     marginTop: 14,
     paddingVertical: 12,
     borderRadius: 10,
     alignItems: "center",
-    backgroundColor: "#2563EB",
+    backgroundColor: COLORS.navy,
   },
   scheduleButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: COLORS.white,
+    fontWeight: "800",
   },
   sessionBox: {
     marginTop: 14,
     padding: 12,
     borderRadius: 12,
-    backgroundColor: "#EFF6FF",
+    backgroundColor: COLORS.sageLight,
   },
   sessionTitle: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#1D4ED8",
+    color: COLORS.navy,
     marginBottom: 8,
   },
   sessionText: {
     fontSize: 13,
-    color: "#374151",
+    color: COLORS.text,
     marginTop: 4,
   },
   confirmButton: {
     marginTop: 12,
     paddingVertical: 11,
     borderRadius: 9,
-    backgroundColor: "#16A34A",
+    backgroundColor: COLORS.sage,
     alignItems: "center",
   },
   confirmButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: COLORS.white,
+    fontWeight: "800",
   },
   waitingText: {
     marginTop: 10,
-    fontSize: 12,
-    color: "#6B7280",
+    fontSize: 13,
+    color: COLORS.muted,
   },
   rescheduleButton: {
     backgroundColor: "#DBEAFE",
   },
   rescheduleText: {
-    color: "#1D4ED8",
+    color: COLORS.navy,
     fontWeight: "700",
   },
   scheduleForm: {
     marginTop: 16,
     padding: 14,
     borderRadius: 12,
-    backgroundColor: "#F9FAFB",
+    backgroundColor: "#F5F7F4",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: COLORS.border,
   },
   formTitle: {
     fontSize: 17,
     fontWeight: "700",
-    color: "#111827",
+    color: COLORS.navy,
     marginBottom: 14,
   },
   inputLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#374151",
+    color: COLORS.text,
     marginBottom: 6,
     marginTop: 10,
   },
@@ -1269,7 +1302,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 11,
     fontSize: 14,
-    color: "#111827",
+    color: COLORS.navy,
   },
   dateTimeButton: {
     backgroundColor: "#FFFFFF",
@@ -1283,11 +1316,11 @@ const styles = StyleSheet.create({
   dateTimeButtonText: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#111827",
+    color: COLORS.navy,
   },
   inputHint: {
     fontSize: 11,
-    color: "#6B7280",
+    color: COLORS.muted,
     marginTop: 5,
   },
   multilineInput: {
@@ -1303,19 +1336,19 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
     alignItems: "center",
     borderRadius: 9,
-    backgroundColor: "#E5E7EB",
+    backgroundColor: "#E9EDE9",
   },
   modeSelected: {
-    backgroundColor: "#DBEAFE",
+    backgroundColor: COLORS.sageLight,
     borderWidth: 1,
-    borderColor: "#2563EB",
+    borderColor: COLORS.sage,
   },
   modeText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#4B5563",
+    color: COLORS.text,
   },
   modeSelectedText: {
-    color: "#1D4ED8",
+    color: COLORS.navy,
   },
 });

@@ -27,10 +27,10 @@ const COLORS = {
   navySoft: "#344B6A",
   background: "#F7F8F5",
   white: "#FFFFFF",
-  sage: "#789783",
+  sage: "#56745F",
   sageLight: "#E9F0EA",
   text: "#1E293B",
-  muted: "#7B8493",
+  muted: "#5F6B78",
   border: "#E3E7E2",
   danger: "#B42318",
   dangerLight: "#FCEDEC",
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 22,
-    paddingTop: 20,
+    paddingTop: 34,
     paddingBottom: 110,
   },
 
@@ -678,9 +678,9 @@ const styles = StyleSheet.create({
   },
   pageSubtitle: {
     color: COLORS.muted,
-    fontSize: 13,
-    lineHeight: 20,
-    marginBottom: 22,
+    fontSize: 14,
+    lineHeight: 22,
+    marginBottom: 24,
   },
 
   // Messages
@@ -716,9 +716,9 @@ const styles = StyleSheet.create({
   // User overview card
   profileCard: {
     backgroundColor: COLORS.navy,
-    borderRadius: 22,
-    padding: 20,
-    marginBottom: 16,
+    borderRadius: 24,
+    padding: 22,
+    marginBottom: 18,
   },
   profileIdentity: {
     flexDirection: "row",
@@ -726,8 +726,8 @@ const styles = StyleSheet.create({
     gap: 15,
   },
   avatar: {
-    width: 66,
-    height: 66,
+    width: 72,
+    height: 72,
     borderRadius: 22,
     backgroundColor: COLORS.sageLight,
     alignItems: "center",
@@ -752,14 +752,15 @@ const styles = StyleSheet.create({
   },
   profileName: {
     color: COLORS.white,
-    fontSize: 19,
+    fontSize: 20,
     fontWeight: "800",
     letterSpacing: -0.4,
   },
   profileEmail: {
     color: "#D3DCE7",
-    fontSize: 12,
+    fontSize: 13,
     marginTop: 5,
+    lineHeight: 18,
   },
   profileDivider: {
     height: 1,
@@ -780,8 +781,8 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     color: "#C6D1DF",
-    fontSize: 11,
-    marginTop: 3,
+    fontSize: 12,
+    marginTop: 4,
   },
   statDivider: {
     width: 1,
@@ -793,8 +794,8 @@ const styles = StyleSheet.create({
   // Profile progress
   progressCard: {
     backgroundColor: COLORS.white,
-    borderRadius: 20,
-    padding: 18,
+    borderRadius: 22,
+    padding: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
     marginBottom: 30,
@@ -811,8 +812,9 @@ const styles = StyleSheet.create({
   },
   progressSubtitle: {
     color: COLORS.muted,
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 5,
+    lineHeight: 17,
   },
   progressPercentage: {
     minWidth: 48,
@@ -850,12 +852,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    width: "47%",
+    width: "48%",
   },
   checkCircle: {
-    width: 19,
-    height: 19,
-    borderRadius: 10,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     backgroundColor: "#F0F1EF",
     alignItems: "center",
     justifyContent: "center",
@@ -873,7 +875,7 @@ const styles = StyleSheet.create({
   },
   checklistLabel: {
     color: COLORS.muted,
-    fontSize: 11,
+    fontSize: 12,
   },
   checklistLabelDone: {
     color: COLORS.navy,
@@ -899,9 +901,9 @@ const styles = StyleSheet.create({
   },
   buildSubtitle: {
     color: COLORS.muted,
-    fontSize: 13,
-    lineHeight: 20,
-    marginTop: 6,
+    fontSize: 14,
+    lineHeight: 21,
+    marginTop: 7,
   },
 
   // Form cards
@@ -942,9 +944,9 @@ const styles = StyleSheet.create({
   },
   sectionSubtitle: {
     color: COLORS.muted,
-    fontSize: 11,
-    lineHeight: 17,
-    marginTop: 4,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 5,
   },
   fieldLabel: {
     color: COLORS.navyLight,
@@ -1078,8 +1080,8 @@ const styles = StyleSheet.create({
   },
   emptySkillsText: {
     color: COLORS.muted,
-    fontSize: 11,
-    lineHeight: 17,
+    fontSize: 12,
+    lineHeight: 18,
   },
 
   // Save and footer

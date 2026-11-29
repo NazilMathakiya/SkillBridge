@@ -1,4 +1,3 @@
-
 import React from "react";
 import { router, usePathname } from "expo-router";
 import {
@@ -12,6 +11,7 @@ const tabs = [
   { label: "Explore", route: "/explore" },
   { label: "Requests", route: "/requests" },
   { label: "Chats", route: "/chats" },
+  { label: "AI", route: "/ai" },
   { label: "Profile", route: "/profile" },
 ] as const;
 
@@ -33,6 +33,10 @@ export default function SkillBridgeNav() {
               active && styles.activeTab,
             ]}
             onPress={() => router.push(tab.route as any)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: active }}
+            accessibilityLabel={`${tab.label} tab`}
+            hitSlop={4}
           >
             <Text
               style={[
@@ -52,27 +56,32 @@ export default function SkillBridgeNav() {
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
-    borderTopColor: "#E5E7EB",
-    paddingVertical: 8,
-    paddingHorizontal: 6,
+    borderTopColor: "#E1E7E1",
+    paddingVertical: 7,
+    paddingHorizontal: 7,
   },
   tab: {
     flex: 1,
+    minWidth: 0,
     alignItems: "center",
-    paddingVertical: 10,
-    borderRadius: 10,
+    justifyContent: "center",
+    paddingVertical: 11,
+    borderRadius: 13,
+    marginHorizontal: 2,
   },
   activeTab: {
-    backgroundColor: "#EDE9FE",
+    backgroundColor: "#E9F0EA",
   },
   label: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "#6B7280",
+    fontWeight: "700",
+    color: "#596575",
   },
   activeLabel: {
-    color: "#6D28D9",
+    color: "#365A42",
+    fontWeight: "800",
   },
 });

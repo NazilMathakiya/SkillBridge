@@ -47,12 +47,12 @@ export const getSkillMatches = async (
       return;
     }
 
-    const currentUserTeaches = currentUser.skillsToTeach.map((skill) =>
-      skill.trim().toLowerCase()
+    const currentUserTeaches = currentUser.skillsToTeach.map(
+      (skill: string) => skill.trim().toLowerCase()
     );
 
-    const currentUserLearns = currentUser.skillsToLearn.map((skill) =>
-      skill.trim().toLowerCase()
+    const currentUserLearns = currentUser.skillsToLearn.map(
+      (skill: string) => skill.trim().toLowerCase()
     );
 
     const otherUsers = await User.find({
@@ -63,20 +63,20 @@ export const getSkillMatches = async (
 
     const matches = otherUsers
       .map((user) => {
-        const otherUserTeaches = user.skillsToTeach.map((skill) =>
-          skill.trim().toLowerCase()
+        const otherUserTeaches = user.skillsToTeach.map(
+          (skill: string) => skill.trim().toLowerCase()
         );
 
-        const otherUserLearns = user.skillsToLearn.map((skill) =>
-          skill.trim().toLowerCase()
+        const otherUserLearns = user.skillsToLearn.map(
+          (skill: string) => skill.trim().toLowerCase()
         );
 
-        const youCanTeach = currentUserTeaches.filter((skill) =>
-          otherUserLearns.includes(skill)
+        const youCanTeach = currentUserTeaches.filter(
+          (skill: string) => otherUserLearns.includes(skill)
         );
 
-        const theyCanTeach = otherUserTeaches.filter((skill) =>
-          currentUserLearns.includes(skill)
+        const theyCanTeach = otherUserTeaches.filter(
+          (skill: string) => currentUserLearns.includes(skill)
         );
 
         if (

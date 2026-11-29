@@ -1,4 +1,3 @@
-
 import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
@@ -6,6 +5,7 @@ import {
   Pressable,
   RefreshControl,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   View,
@@ -20,6 +20,18 @@ import {
   ChatsResponse,
   ChatParticipant,
 } from "@/lib/api";
+
+const COLORS = {
+  background: "#F7F8F5",
+  white: "#FFFFFF",
+  navy: "#172B4D",
+  navyLight: "#243B5E",
+  sage: "#56745F",
+  sageLight: "#E9F0EA",
+  text: "#263447",
+  muted: "#5F6B78",
+  border: "#E1E7E1",
+};
 
 const getId = (value?: ChatParticipant | string) => {
   if (!value) return "";
@@ -111,74 +123,105 @@ export default function ChatsScreen() {
 
   return (
     <View style={styles.container}>
+      <StatusBar barStyle="dark-content" />
+
       <View style={styles.header}>
-        <Text style={styles.title}>Chats</Text>
-        <Text style={styles.subtitle}>
-          Message your accepted exchange partners
-        </Text>
+        <Text style={styles.eyebrow}>YOUR CONNECTIONS</Text>
+        <View style={styles.titleRow}>
+          <View style={styles.headingCopy}>
+            <Text style={styles.title}>Chats</Text>
+            <Text style={styles.subtitle}>
+              Message your accepted exchange partners.
+            </Text>
+          </View>
+
+          <View style={styles.countBadge}>
+            <Text style={styles.countText}>{chats.length}</Text>
+          </View>
+        </View>
       </View>
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#2563EB" />
-          <Text style={styles.loadingText}>Loading chats...</Text>
+          <ActivityIndicator size="large" color={COLORS.sage} />
+          <Text style={styles.loadingText}>Loading your chats...</Text>
         </View>
       ) : (
         <ScrollView
           contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
               onRefresh={() => loadChats(true)}
+              tintColor={COLORS.sage}
             />
           }
         >
           {chats.length === 0 ? (
             <View style={styles.emptyCard}>
+              <View style={styles.emptyIconWrap}>
+                <Text style={styles.emptyIcon}>↔</Text>
+              </View>
               <Text style={styles.emptyTitle}>No chats yet</Text>
               <Text style={styles.emptyText}>
-                Once an exchange request is accepted, your chat with that
-                person will appear here.
+                Once an exchange request is accepted, your conversation with
+                that person will appear here.
               </Text>
               <Pressable
-                style={styles.exploreButton}
+                style={({ pressed }) => [
+                  styles.exploreButton,
+                  pressed && styles.pressed,
+                ]}
                 onPress={() => router.push("/explore" as any)}
               >
-                <Text style={styles.exploreButtonText}>
-                  Explore Skills
-                </Text>
+                <Text style={styles.exploreButtonText}>Explore skills</Text>
+                <Text style={styles.exploreButtonArrow}>→</Text>
               </Pressable>
             </View>
           ) : (
-            chats.map((chat) => (
-              <Pressable
-                key={chat._id}
-                style={styles.chatCard}
-                onPress={() => openChat(chat)}
-              >
-                <View style={styles.avatar}>
-                  <Text style={styles.avatarText}>
-                    {getOtherParticipant(chat).charAt(0).toUpperCase()}
-                  </Text>
-                </View>
+            <View style={styles.chatList}>
+              {chats.map((chat) => {
+                const participantName = getOtherParticipant(chat);
 
-                <View style={styles.chatInfo}>
-                  <Text style={styles.personName} numberOfLines={1}>
-                    {getOtherParticipant(chat)}
-                  </Text>
+                return (
+                  <Pressable
+                    key={chat._id}
+                    style={({ pressed }) => [
+                      styles.chatCard,
+                      pressed && styles.pressedCard,
+                    ]}
+                    onPress={() => openChat(chat)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Open chat with ${participantName}`}
+                  >
+                    <View style={styles.avatar}>
+                      <Text style={styles.avatarText}>
+                        {participantName.charAt(0).toUpperCase()}
+                      </Text>
+                    </View>
 
-                  <Text style={styles.exchangeText} numberOfLines={1}>
-                    {getExchangeDetails(chat)}
-                  </Text>
+                    <View style={styles.chatInfo}>
+                      <Text style={styles.personName} numberOfLines={1}>
+                        {participantName}
+                      </Text>
 
-                  <Text style={styles.lastMessage} numberOfLines={1}>
-                    {chat.lastMessage || "Start your conversation"}
-                  </Text>
-                </View>
+                      <Text style={styles.exchangeText} numberOfLines={1}>
+                        {getExchangeDetails(chat)}
+                      </Text>
 
-                <Text style={styles.arrow}>›</Text>
-              </Pressable>
-            ))
+                      <Text style={styles.lastMessage} numberOfLines={2}>
+                        {chat.lastMessage || "Start your conversation"}
+                      </Text>
+                    </View>
+
+                    <View style={styles.arrowWrap}>
+                      <Text style={styles.arrow}>›</Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
           )}
         </ScrollView>
       )}
@@ -191,26 +234,59 @@ export default function ChatsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7FB",
+    backgroundColor: COLORS.background,
   },
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 24,
-    paddingBottom: 18,
+    paddingHorizontal: 22,
+    paddingTop: 34,
+    paddingBottom: 15,
+  },
+  eyebrow: {
+    color: COLORS.sage,
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 1.5,
+    marginBottom: 7,
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 14,
+  },
+  headingCopy: {
+    flex: 1,
   },
   title: {
-    fontSize: 26,
-    fontWeight: "700",
-    color: "#111827",
+    fontSize: 30,
+    fontWeight: "800",
+    letterSpacing: -0.7,
+    color: COLORS.navy,
   },
   subtitle: {
-    marginTop: 6,
+    marginTop: 5,
     fontSize: 14,
-    color: "#6B7280",
+    lineHeight: 21,
+    color: COLORS.muted,
+  },
+  countBadge: {
+    minWidth: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: COLORS.sageLight,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 10,
+  },
+  countText: {
+    color: COLORS.sage,
+    fontSize: 15,
+    fontWeight: "800",
   },
   listContent: {
-    padding: 16,
-    paddingBottom: 30,
+    paddingHorizontal: 18,
+    paddingTop: 8,
+    paddingBottom: 28,
     flexGrow: 1,
   },
   center: {
@@ -220,82 +296,130 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: "#6B7280",
+    color: COLORS.muted,
+    fontSize: 13,
+  },
+  chatList: {
+    gap: 12,
   },
   emptyCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    padding: 24,
+    backgroundColor: COLORS.white,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 26,
     alignItems: "center",
+    marginTop: 10,
+  },
+  emptyIconWrap: {
+    width: 58,
+    height: 58,
+    borderRadius: 19,
+    backgroundColor: COLORS.sageLight,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 16,
+  },
+  emptyIcon: {
+    color: COLORS.sage,
+    fontSize: 30,
+    fontWeight: "700",
   },
   emptyTitle: {
     fontSize: 19,
-    fontWeight: "700",
-    color: "#111827",
+    fontWeight: "800",
+    color: COLORS.navy,
   },
   emptyText: {
-    marginTop: 8,
-    color: "#6B7280",
+    marginTop: 9,
+    color: COLORS.muted,
     fontSize: 14,
-    lineHeight: 21,
+    lineHeight: 22,
     textAlign: "center",
   },
   exploreButton: {
     marginTop: 20,
-    backgroundColor: "#2563EB",
-    paddingHorizontal: 22,
-    paddingVertical: 12,
-    borderRadius: 10,
+    minHeight: 48,
+    paddingHorizontal: 20,
+    borderRadius: 13,
+    backgroundColor: COLORS.navy,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
   },
   exploreButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: COLORS.white,
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  exploreButtonArrow: {
+    color: COLORS.white,
+    fontSize: 19,
+    marginTop: -2,
   },
   chatCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 10,
+    backgroundColor: COLORS.white,
+    borderRadius: 19,
+    padding: 16,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: COLORS.border,
+    minHeight: 112,
+  },
+  pressedCard: {
+    opacity: 0.82,
+    transform: [{ scale: 0.995 }],
   },
   avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#DBEAFE",
+    width: 54,
+    height: 54,
+    borderRadius: 18,
+    backgroundColor: COLORS.sageLight,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarText: {
-    color: "#1D4ED8",
-    fontSize: 18,
-    fontWeight: "700",
+    color: COLORS.sage,
+    fontSize: 21,
+    fontWeight: "800",
   },
   chatInfo: {
     flex: 1,
-    marginLeft: 12,
+    minWidth: 0,
+    marginLeft: 14,
   },
   personName: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#111827",
+    fontSize: 17,
+    fontWeight: "800",
+    color: COLORS.navy,
   },
   exchangeText: {
-    marginTop: 3,
-    fontSize: 12,
-    color: "#2563EB",
+    marginTop: 4,
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: "700",
+    color: COLORS.sage,
   },
   lastMessage: {
     marginTop: 5,
     fontSize: 13,
-    color: "#6B7280",
+    lineHeight: 19,
+    color: COLORS.muted,
+  },
+  arrowWrap: {
+    width: 28,
+    alignItems: "flex-end",
+    justifyContent: "center",
+    marginLeft: 6,
   },
   arrow: {
-    marginLeft: 8,
-    fontSize: 28,
-    color: "#9CA3AF",
+    fontSize: 29,
+    lineHeight: 32,
+    color: "#7C8794",
+  },
+  pressed: {
+    opacity: 0.78,
   },
 });
